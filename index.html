@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <meta name="description" content="Kabir's student portfolio: learning, leadership, technology and the CICERO project.">
+  <title>Kabir — Curiosity in Progress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #10120f;
+      --bg-soft: #171a16;
+      --panel: #1c201b;
+      --panel-2: #222720;
+      --ink: #f2f1e9;
+      --muted: #a3a99d;
+      --line: rgba(235, 240, 222, .13);
+      --acid: #d8ff67;
+      --acid-dark: #b4db45;
+      --orange: #ff805e;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0; color: var(--ink); background: var(--bg);
+      font-family: 'DM Sans', sans-serif; line-height: 1.65; overflow-x: hidden;
+      background-image: radial-gradient(ellipse at 85% 8%, rgba(216,255,103,.055), transparent 28%),
+                        radial-gradient(ellipse at 8% 45%, rgba(255,128,94,.045), transparent 30%);
+    }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .13; z-index: -1;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 72px 72px; mask-image: linear-gradient(to bottom, black, transparent 70%); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .mono, .eyebrow, .kicker, .micro, .nav-note, .label, .index, .footer-note { font-family: 'DM Mono', monospace; }
+    .topline { height: 3px; background: linear-gradient(90deg, var(--acid), var(--orange), transparent 82%); }
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(16,18,15,.84); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .navin { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font: 700 15px 'Space Grotesk', sans-serif; letter-spacing: .08em; }
+    .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; background: var(--acid); color: #141710; font: 700 15px 'Space Grotesk'; }
+    .nav-note { color: #828a7c; font-size: 10px; margin-left: 8px; letter-spacing: .09em; }
+    .links { display: flex; align-items: center; gap: 26px; color: #c5c9bd; font-size: 12px; }
+    .links a { transition: color .2s ease; }
+    .links a:hover, .links a.active { color: var(--acid); }
+    .links .nav-cta { color: var(--bg); background: var(--acid); padding: 10px 15px; border-radius: 3px; font-weight: 700; }
+    .links .nav-cta:hover { background: #e6ff9b; color: var(--bg); }
+    .menu { display: none; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; }
+    .hero { min-height: 690px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 56px; padding: 88px 0 92px; position: relative; }
+    .hero-copy { position: relative; z-index: 2; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--acid); text-transform: uppercase; font-size: 10px; letter-spacing: .16em; }
+    .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--acid); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font: 700 clamp(66px, 9.5vw, 124px)/.88 'Space Grotesk', sans-serif; letter-spacing: -.09em; margin: 30px 0 26px; }
+    h1 .line { display: block; }
+    h1 .accent { color: var(--acid); }
+    .hero-sub { max-width: 500px; color: #b8beb0; font-size: 16px; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 13px; padding: 13px 17px; border: 1px solid transparent; border-radius: 3px; font-size: 12px; font-weight: 700; transition: transform .22s ease, background .22s ease, border-color .22s ease; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--acid); color: #151810; }
+    .btn-primary:hover { background: #e6ff9b; }
+    .btn-ghost { border-color: var(--line); color: var(--ink); background: rgba(255,255,255,.015); }
+    .btn-ghost:hover { border-color: rgba(216,255,103,.6); }
+    .micro { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 34px; color: #8f9789; font-size: 10px; letter-spacing: .04em; }
+    .micro b { color: #d7ddcf; font-weight: 400; }
+    .hero-visual { min-height: 455px; position: relative; display: grid; place-items: center; }
+    .artboard { position: relative; width: min(100%, 448px); aspect-ratio: .94; overflow: hidden; background: linear-gradient(145deg, #22281f, #141813 72%); border: 1px solid rgba(216,255,103,.2); box-shadow: 22px 22px 0 rgba(216,255,103,.07); }
+    .artboard::before { content: ''; position: absolute; inset: 15px; border: 1px solid rgba(242,241,233,.1); }
+    .artboard::after { content: ''; position: absolute; width: 1px; top: 15px; bottom: 15px; left: 50%; background: rgba(242,241,233,.08); }
+    .art-top { position: absolute; top: 34px; left: 34px; right: 34px; display: flex; justify-content: space-between; color: #9aa391; font: 10px 'DM Mono', monospace; letter-spacing: .1em; }
+    .orbit { position: absolute; width: 70%; aspect-ratio: 1; left: 15%; top: 17%; border: 1px solid rgba(216,255,103,.19); border-radius: 50%; transform: rotate(-24deg) scaleY(.5); }
+    .orbit.two { width: 90%; left: 5%; top: 23%; border-color: rgba(255,128,94,.28); transform: rotate(28deg) scaleY(.32); }
+    .core { position: absolute; width: 154px; height: 154px; border-radius: 50%; top: 38%; left: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle at 43% 39%, #fff8d9 0 2%, #e8ff9c 5%, #b4d85c 17%, #536b36 39%, #202b1a 65%, #10140e 73%); box-shadow: 0 0 45px rgba(216,255,103,.16), 0 0 100px rgba(216,255,103,.08); }
+    .core::before { content: ''; position: absolute; width: 245px; height: 76px; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-22deg); border: 2px solid rgba(216,255,103,.8); border-left-color: transparent; border-right-color: rgba(255,128,94,.8); border-radius: 50%; filter: drop-shadow(0 0 9px rgba(216,255,103,.45)); }
+    .core::after { content: ''; position: absolute; inset: -27px; border: 1px solid rgba(216,255,103,.17); border-radius: 50%; }
+    .art-caption { position: absolute; left: 35px; bottom: 34px; }
+    .art-caption small { display: block; color: #a1aa98; font: 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .13em; }
+    .art-caption strong { display: block; font: 600 22px 'Space Grotesk', sans-serif; margin-top: 7px; letter-spacing: -.04em; }
+    .art-index { position: absolute; right: 34px; bottom: 37px; color: var(--acid); font: 10px 'DM Mono', monospace; }
+    .float { position: absolute; background: var(--acid); color: #151810; padding: 10px 13px; font: 500 10px 'DM Mono', monospace; box-shadow: 7px 7px 0 rgba(0,0,0,.18); }
+    .float-a { left: -20px; top: 74px; transform: rotate(-4deg); }
+    .float-b { right: -13px; bottom: 99px; background: var(--orange); transform: rotate(3deg); }
+    .float-c { right: 12px; top: 46px; color: #cbd4c0; background: #272e24; border: 1px solid var(--line); box-shadow: none; }
+    .scroll-cue { position: absolute; bottom: 27px; left: 0; color: #6f7869; font: 9px 'DM Mono', monospace; letter-spacing: .16em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+    .scroll-cue::before { content: ''; width: 38px; height: 1px; background: var(--acid); }
+    .section { padding: 100px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 34px; margin-bottom: 42px; }
+    .kicker { color: var(--acid); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .section h2 { max-width: 680px; font: 600 clamp(36px, 5.1vw, 60px)/1.02 'Space Grotesk', sans-serif; letter-spacing: -.065em; margin: 13px 0 0; }
+    .section-intro { max-width: 360px; color: var(--muted); font-size: 13px; margin: 0 0 4px; line-height: 1.8; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); padding: 30px; position: relative; min-height: 250px; }
+    .panel::before { content: ''; position: absolute; width: 32px; height: 3px; top: -1px; left: 30px; background: var(--acid); }
+    .panel h3 { font: 600 20px 'Space Grotesk', sans-serif; margin: 0 0 12px; }
+    .panel p { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.85; }
+    .bigline { color: var(--ink) !important; font: 500 26px/1.35 'Space Grotesk', sans-serif !important; letter-spacing: -.04em; max-width: 440px; margin: 17px 0 16px !important; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 24px; }
+    .fact { padding: 12px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.055); }
+    .fact small { display: block; color: #899184; font: 9px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
+    .fact strong { display: block; color: #e8eadf; font-size: 11px; font-weight: 600; margin-top: 5px; line-height: 1.5; }
+    .interest-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    .interest { min-height: 190px; border: 1px solid var(--line); padding: 21px; background: linear-gradient(145deg, #1b201a, #141813); transition: transform .25s ease, border-color .25s ease; }
+    .interest:hover { transform: translateY(-5px); border-color: rgba(216,255,103,.48); }
+    .interest-top { display: flex; justify-content: space-between; align-items: center; }
+    .interest-number { color: #747f6c; font: 10px 'DM Mono', monospace; }
+    .interest-icon { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid rgba(216,255,103,.26); color: var(--acid); font-size: 14px; }
+    .interest h3 { margin: 34px 0 8px; font: 600 17px 'Space Grotesk', sans-serif; letter-spacing: -.03em; }
+    .interest p { color: var(--muted); font-size: 11px; line-height: 1.65; margin: 0; }
+    .project-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .project-art { min-height: 390px; position: relative; overflow: hidden; background: var(--acid); color: #14180e; display: flex; flex-direction: column; justify-content: space-between; padding: 27px; }
+    .project-art::before { content: 'C'; position: absolute; font: 700 370px/.8 'Space Grotesk', sans-serif; letter-spacing: -.13em; color: rgba(20,24,14,.075); right: -8px; bottom: -29px; }
+    .project-art::after { content: ''; position: absolute; width: 250px; height: 95px; top: 43%; left: 50%; transform: translate(-50%,-50%) rotate(-23deg); border: 2px solid rgba(20,24,14,.75); border-left-color: transparent; border-radius: 50%; box-shadow: 0 0 0 18px rgba(20,24,14,.05), 0 0 0 37px rgba(20,24,14,.035); }
+    .project-label { position: relative; z-index: 1; font: 10px 'DM Mono', monospace; letter-spacing: .13em; text-transform: uppercase; }
+    .project-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    .project-bottom strong { font: 700 56px/.9 'Space Grotesk', sans-serif; letter-spacing: -.08em; }
+    .project-bottom span { font: 10px 'DM Mono', monospace; }
+    .project-info { background: var(--panel); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; justify-content: center; }
+    .status { display: inline-flex; align-items: center; gap: 9px; width: fit-content; color: var(--acid); border: 1px solid rgba(216,255,103,.28); padding: 7px 10px; font: 9px 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .status::before { content: ''; width: 6px; height: 6px; background: var(--acid); border-radius: 50%; box-shadow: 0 0 10px var(--acid); }
+    .project-info h3 { font: 700 42px 'Space Grotesk', sans-serif; letter-spacing: -.07em; margin: 19px 0 13px; }
+    .project-info p { color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .project-points { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .project-points span { padding: 10px 11px; background: rgba(255,255,255,.035); color: #d5dacd; font: 10px 'DM Mono', monospace; }
+    .journey-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .journey-card { border-top: 2px solid var(--acid); background: linear-gradient(180deg, rgba(216,255,103,.055), transparent 65%); padding: 22px 20px; min-height: 190px; }
+    .journey-card small { color: var(--acid); font: 9px 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .journey-card h3 { font: 600 18px 'Space Grotesk', sans-serif; margin: 17px 0 8px; }
+    .journey-card p { color: var(--muted); font-size: 11px; line-height: 1.75; margin: 0; }
+    .vision { margin: 0 0 88px; padding: 48px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; border: 1px solid var(--line); background: radial-gradient(ellipse at 90% 15%, rgba(216,255,103,.09), transparent 30%), var(--panel); }
+    .vision h2 { font: 600 clamp(32px, 4.5vw, 54px)/1.02 'Space Grotesk', sans-serif; letter-spacing: -.065em; margin: 13px 0; max-width: 630px; }
+    .vision p { color: var(--muted); max-width: 560px; font-size: 13px; margin: 0; }
+    .vision .btn { white-space: nowrap; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 35px; color: #7f8879; }
+    .footer-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .footer-brand { font: 600 13px 'Space Grotesk', sans-serif; color: #cbd1c3; }
+    .footer-note { font-size: 9px; letter-spacing: .05em; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 25px; padding-top: 75px; }
+      .hero-visual { min-height: 450px; }
+      .artboard { max-width: 430px; }
+      .interest-grid { grid-template-columns: repeat(2,1fr); }
+      .section-head { align-items: start; flex-direction: column; gap: 13px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(var(--max), calc(100% - 30px)); }
+      .navin { min-height: 66px; }
+      .nav-note { display: none; }
+      .menu { display: block; }
+      .links { display: none; position: absolute; top: 65px; left: 15px; right: 15px; padding: 10px; flex-direction: column; align-items: stretch; gap: 0; background: #1b201a; border: 1px solid var(--line); }
+      .links.open { display: flex; }
+      .links a { padding: 12px; }
+      .links .nav-cta { margin-top: 5px; text-align: center; }
+      .hero { min-height: auto; padding: 65px 0 55px; }
+      h1 { font-size: clamp(62px, 17vw, 88px); }
+      .hero-sub { font-size: 14px; }
+      .hero-visual { min-height: 360px; }
+      .artboard { width: 88%; }
+      .core { width: 125px; height: 125px; }
+      .core::before { width: 205px; }
+      .float-a { left: -3px; top: 48px; }
+      .float-b { right: -2px; bottom: 76px; }
+      .float-c { right: 2px; top: 23px; }
+      .section { padding: 70px 0; }
+      .section h2 { font-size: 39px; }
+      .about-grid, .project-wrap { grid-template-columns: 1fr; }
+      .panel { padding: 24px; }
+      .interest-grid { gap: 9px; }
+      .interest { min-height: 175px; padding: 16px; }
+      .interest h3 { margin-top: 26px; font-size: 15px; }
+      .project-art { min-height: 290px; }
+      .project-info { padding: 25px; }
+      .journey-grid { grid-template-columns: 1fr; }
+      .journey-card { min-height: auto; }
+      .vision { grid-template-columns: 1fr; padding: 27px; margin-bottom: 55px; }
+      .vision .btn { justify-self: start; }
+      .facts { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="nav">
+    <div class="wrap navin">
+      <a class="brand" href="#top" aria-label="Kabir portfolio home"><span class="brand-mark">K.</span><span>KABIR<span class="nav-note"> / PERSONAL PORTFOLIO</span></span></a>
+      <button class="menu" id="menu" aria-expanded="false" aria-label="Open navigation">MENU</button>
+      <nav class="links" id="links" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#interests">Interests</a><a href="#cicero">CICERO</a><a href="#journey">Journey</a><a class="nav-cta" href="#vision">Explore ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Student portfolio · 2026—2027</div>
+        <h1><span class="line">Hello,</span><span class="line">I'm <span class="accent">Kabir.</span></span></h1>
+        <p class="hero-sub">A curious student exploring technology, ideas and innovation. I enjoy asking questions, speaking up, learning how things work and turning curiosity into projects.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#about">Explore my world <span>↘</span></a><a class="btn btn-ghost" href="#cicero">Meet my project <span>↗</span></a></div>
+        <div class="micro"><span>STUDENT <b>CURIOUS BY NATURE</b></span><span>FOCUS <b>LEARNING & INNOVATION</b></span></div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract orbital artwork representing curiosity and exploration">
+        <div class="artboard">
+          <div class="art-top"><span>FIELD NOTES / 001</span><span>2026—27</span></div>
+          <div class="orbit"></div><div class="orbit two"></div><div class="core"></div>
+          <div class="art-caption"><small>Curiosity in motion</small><strong>Learn. Explore. Build.</strong></div>
+          <div class="art-index">01 — ∞</div>
+        </div>
+        <div class="float float-a">✳ ALWAYS CURIOUS</div><div class="float float-b">IDEAS → ACTION</div><div class="float float-c">IN PROGRESS</div>
+      </div>
+      <div class="scroll-cue">Scroll to explore</div>
+    </section>
+
+    <section class="section" id="about"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">01 / A little about me</div><h2>Curiosity is where everything begins.</h2></div><p class="section-intro">I believe learning goes beyond textbooks. It means staying curious, sharing ideas, taking responsibility and experimenting with what is possible.</p></div>
+      <div class="about-grid">
+        <article class="panel"><div class="kicker">The person behind the projects</div><p class="bigline">I enjoy the intersection of communication and technology.</p><p>From public speaking and quizzing to learning programming and exploring artificial intelligence, I like experiences that challenge me to think clearly and keep improving.</p></article>
+        <article class="panel"><h3>My school chapter</h3><p>School has been an important part of my journey—building communication, teamwork, curiosity and a sense of responsibility.</p><div class="facts"><div class="fact"><small>Stage</small><strong>School student</strong></div><div class="fact"><small>Interests</small><strong>Learning & exploration</strong></div><div class="fact"><small>Leadership</small><strong>House representative</strong></div><div class="fact"><small>Responsibility</small><strong>Student council</strong></div></div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="interests"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">02 / Interests & strengths</div><h2>A few things that keep me curious.</h2></div><p class="section-intro">A mix of communication, leadership and technology—with plenty still left to learn.</p></div>
+      <div class="interest-grid">
+        <article class="interest"><div class="interest-top"><span class="interest-number">01 / SPEAK</span><span class="interest-icon">↗</span></div><h3>Public speaking</h3><p>Expressing ideas clearly and speaking with confidence.</p></article>
+        <article class="interest"><div class="interest-top"><span class="interest-number">02 / THINK</span><span class="interest-icon">⌘</span></div><h3>Quizzing</h3><p>Connecting facts, asking questions and learning widely.</p></article>
+        <article class="interest"><div class="interest-top"><span class="interest-number">03 / CODE</span><span class="interest-icon">{ }</span></div><h3>Python</h3><p>Learning programming fundamentals through small projects.</p></article>
+        <article class="interest"><div class="interest-top"><span class="interest-number">04 / EXPLORE</span><span class="interest-icon">✳</span></div><h3>Artificial intelligence</h3><p>Exploring LLMs, AI concepts and how intelligent systems work.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="cicero"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">03 / Featured project</div><h2>An idea I'm bringing to life.</h2></div><p class="section-intro">A personal project that reflects my interest in building useful technology—not a finished product yet.</p></div>
+      <div class="project-wrap">
+        <div class="project-art"><div class="project-label">Personal AI project / Concept & development</div><div class="project-bottom"><strong>CICERO</strong><span>PROJECT<br>NO. 001</span></div></div>
+        <article class="project-info"><span class="status">Currently in development</span><h3>CICERO</h3><p>CICERO is my long-term personal AI assistant project. My goal is to explore how an assistant can understand requests, help with everyday computer tasks and become more useful over time.</p><p>I'm learning the programming and AI foundations needed to develop it step by step. The project is an ongoing experiment, and its capabilities will grow as I build and test them.</p><div class="project-points"><span>↗ Personal AI assistant</span><span>{ } Python & programming</span><span>◎ LLM exploration</span><span>✳ Voice & interface ideas</span></div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="journey"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">04 / The journey so far</div><h2>Progress, one step at a time.</h2></div><p class="section-intro">A snapshot of what I'm involved in and what I'm currently learning.</p></div>
+      <div class="journey-grid">
+        <article class="journey-card"><small>School · 2026—2027</small><h3>Leadership & participation</h3><p>Taking on a school leadership role and developing teamwork, communication and responsibility.</p></article>
+        <article class="journey-card"><small>Learning · Ongoing</small><h3>Programming foundations</h3><p>Building confidence in Python through fundamentals, practice and small programs.</p></article>
+        <article class="journey-card"><small>Exploration · Ongoing</small><h3>Artificial intelligence</h3><p>Learning about large language models and exploring ideas for my CICERO project.</p></article>
+      </div>
+    </div></section>
+
+    <section class="wrap vision" id="vision"><div><div class="kicker">05 / Looking ahead</div><h2>Still learning. Always exploring.</h2><p>This portfolio is a record of my current interests, school journey and experiments. I look forward to adding new work and milestones as I grow.</p></div><a class="btn btn-ghost" href="#top">Back to top ↑</a></section>
+  </main>
+  <footer><div class="wrap footer-in"><span class="footer-brand">KABIR. <span style="color:var(--acid)">✳</span></span><span class="footer-note">© 2026—2027 · A work in progress, just like learning.</span></div></footer>
+
+  <script>
+    const menu = document.getElementById('menu');
+    const links = document.getElementById('links');
+    menu.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? 'CLOSE' : 'MENU';
+    });
+    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'MENU';
+    }));
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll('.panel, .interest, .project-art, .project-info, .journey-card, .vision').forEach(el => {
+      el.classList.add('reveal'); revealObserver.observe(el);
+    });
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navLinks = [...document.querySelectorAll('.links a[href^="#"]')];
+    const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+    }), { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(section => sectionObserver.observe(section));
+  </script>
+</body>
+</html>
